@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block heading %}Academic progress{% endblock %}
+{% block content %}
+<div class="eyebrow mb-2">GUARDIAN WORKSPACE</div><p class="text-muted">Progress for learners linked to your guardian account.</p>
+<div class="row g-3">{% for p in progress %}<div class="col-md-6"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="d-flex justify-content-between"><h2 class="h5">{{ p.student.name }}</h2><span class="badge text-bg-light">{{ p.student.class_name }}</span></div><div class="row mt-3"><div class="col"><div class="text-muted small">Approved assignments</div><div class="display-6">{{ p.assignments }}</div></div><div class="col"><div class="text-muted small">Completed / reviewed</div><div class="display-6">{{ p.completed }}</div></div><div class="col"><div class="text-muted small">Assessment attempts</div><div class="display-6">{{ p.attempts }}</div></div></div></div></div></div>{% else %}<div class="col-12"><div class="alert alert-info">No learner is linked to this guardian account yet. Ask the school administrator to create the guardian-student link.</div></div>{% endfor %}</div>
+{% endblock %}

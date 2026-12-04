@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block heading %}Operating workflow{% endblock %}
+{% block content %}
+<style>
+.workflow-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}.workflow-intro p{color:#73827a;margin:5px 0 0}.workflow-board{background:#edf3ef;border:1px solid #e0e9e2;border-radius:16px;padding:24px}.wf-step{background:#fff;border:1px solid #dce7df;border-radius:12px;padding:17px 20px;box-shadow:0 4px 14px #1b382a08;min-width:0}.wf-step .step-no{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#648574}.wf-step h3{font:700 16px Manrope;margin:6px 0;color:#1d3440}.wf-step p{font-size:12px;color:#74827b;margin:0 0 10px;line-height:1.55}.wf-step a{font-size:11px;font-weight:700;color:#267052;text-decoration:none;margin-right:14px}.wf-main{max-width:760px;margin:auto}.wf-arrow{text-align:center;color:#6d9b82;font-size:23px;line-height:1.4}.wf-branches{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wf-branches .wf-step{height:100%}.wf-final{border-left:4px solid #b18a4d}.wf-start{border-left:4px solid #2c805e}.wf-note{font-size:11px;color:#6c7b73;background:#f7faf7;border:1px solid #e3ebe5;border-radius:9px;padding:12px 14px}.coverage-table td,.coverage-table th{font-size:11px;padding:12px}.coverage-table th{color:#7b8981;font-size:9px;letter-spacing:.8px}@media(max-width:650px){.workflow-board{padding:12px}.wf-branches{grid-template-columns:1fr}.workflow-intro{display:block}.workflow-intro .btn{margin-top:12px}}
+</style>
+<div class="workflow-intro"><div><div class="eyebrow">END-TO-END SCHOOL OPERATIONS</div><p>Follow each stage in order. The branches show parallel student learning and assessment activities.</p></div><a class="btn btn-success btn-sm" href="/login">Open portal selector →</a></div>
+{% if request.query_params.get('sample_data') == 'loaded' %}<div class="alert alert-success">Sample data is ready. Existing records were preserved; missing demo records were added only once.</div>{% endif %}
+<div class="workflow-board">
+ <div class="wf-main">
+  <div class="wf-step wf-start"><span class="step-no">01 · SCHOOL SETUP · ADMIN</span><h3>Register school and configure access</h3><p>Create classes, invite teachers, onboard students and link guardians. Every account belongs to its school and permitted class.</p><a href="/students">People & students →</a></div>
+  <div class="wf-arrow">↓</div>
+  <div class="wf-step"><span class="step-no">02 · DOCUMENT INTAKE · ADMIN / TEACHER</span><h3>Upload roster, assignment brief or policy</h3><p>Store the original file, extract structured fields, flag missing or ambiguous values, and show a review screen before creating records.</p><a href="/documents">Document review →</a></div>
+  <div class="wf-arrow">↓</div>
+  <div class="wf-step"><span class="step-no">03 · INTENT + HUMAN APPROVAL · TEACHER / ADMIN</span><h3>Validate the proposed action</h3><p>Classify the request, verify its school/class/student context, ask for missing details, then approve or reject the proposed change.</p><a href="/chat">Intent assistant →</a><a href="/assignments">Assignment approval →</a></div>
+  <div class="wf-arrow">↓</div>
+  <div class="wf-branches">
+   <div class="wf-step"><span class="step-no">04A · CLASSWORK · TEACHER</span><h3>Create and publish assignment</h3><p>Target a class, group or learner; set instructions and deadline; approve before student visibility.</p><a href="/assignments">Assignments →</a></div>
+   <div class="wf-step"><span class="step-no">04B · ASSESSMENTS · TEACHER</span><h3>Schedule and publish test</h3><p>Add questions, set the availability window and duration, then publish for the assigned class.</p><a href="/assessments">Assessment scheduler →</a></div>
+  </div>
+  <div class="wf-arrow">↓</div>
+  <div class="wf-step"><span class="step-no">05 · STUDENT ACTIVITY · STUDENT</span><h3>Receive work, ask for help and submit</h3><p>Students see only their own class work, submit or resubmit, report blockers and view teacher feedback.</p><a href="/student">Student portal →</a></div>
+  <div class="wf-arrow">↓</div>
+  <div class="wf-step"><span class="step-no">06 · REVIEW + FEEDBACK · TEACHER</span><h3>Review submissions and update status</h3><p>Record feedback, request revision or mark work complete. Progress and blocked status inform teacher follow-up.</p><a href="/submissions">Review submissions →</a></div>
+  <div class="wf-arrow">↓</div>
+  <div class="wf-branches">
+   <div class="wf-step"><span class="step-no">07A · FAMILY VISIBILITY · GUARDIAN</span><h3>View linked-child progress</h3><p>Guardians see high-level progress for linked children only, not other student records.</p><a href="/guardian">Guardian portal →</a></div>
+   <div class="wf-step"><span class="step-no">07B · FOLLOW-UP · ADMIN / TEACHER</span><h3>Run policy-aware reminders</h3><p>Apply quiet hours and escalation rules; retries must not duplicate actions. Chat intents use safe fallback.</p><a href="/reminders">Reminder queue →</a></div>
+  </div>
+  <div class="wf-arrow">↓</div>
+  <div class="wf-step wf-final"><span class="step-no">08 · GOVERNANCE · ADMIN</span><h3>Inspect audit trail and operational health</h3><p>Review who did what, when, and why—including approvals, submissions, reminders and denied access.</p><a href="/audit">Audit timeline →</a></div>
+ </div>
+</div>
+<div class="row g-3 mt-3">
+ <div class="col-lg-7"><div class="panel h-100"><h3>Live scenario checklist</h3><ol class="small text-muted ps-3 mb-0"><li class="mb-2">Register a school and create two classes.</li><li class="mb-2">Invite one teacher, two students and one guardian; verify class/student links.</li><li class="mb-2">Upload a roster and resolve a duplicate or ambiguous row.</li><li class="mb-2">Upload an assignment brief, clarify missing fields and approve the draft.</li><li class="mb-2">Record one progress update and one blocked/help request.</li><li class="mb-2">Run reminders and verify quiet hours and different student states.</li><li class="mb-2">Submit work, provide feedback, request revision or complete it.</li><li class="mb-2">Attempt wrong-context access and confirm denial.</li><li>Explain the full sequence from the audit timeline.</li></ol></div></div>
+ <div class="col-lg-5"><div class="panel h-100"><h3>Demo data & portal access</h3><p class="small text-muted">Use the Admin portal, then select <b>Load sample data</b>. The action adds missing sample records without duplicating existing demo records.</p><a class="btn btn-success btn-sm" href="/login">Go to portal selector →</a><div class="wf-note mt-3"><b>Important:</b> demo accounts are for local evaluation only. Replace demo credentials, session secret and SQLite configuration before deployment.</div></div></div>
+</div>
+<h2 class="h5 mt-4 mb-3">Requirement status — honest scope</h2>
+<div class="panel p-0"><div class="table-responsive"><table class="table table-hover align-middle mb-0 coverage-table"><thead><tr><th>Area</th><th>Included in this build</th><th>Not to be represented as complete</th></tr></thead><tbody>
+<tr><td>Role access</td><td>Four role logins and role-specific pages</td><td>Full multi-school tenant isolation and scoped expiring invite redemption</td></tr>
+<tr><td>Documents</td><td>Text-based PDF/TXT extraction and human review</td><td>Scanned-image OCR, DOCX parsing and roster import resolution</td></tr>
+<tr><td>Intent</td><td>Rule-based intent classification and safe unknown fallback</td><td>Connected Telegram/WhatsApp or production LLM tool execution</td></tr>
+<tr><td>Reminders</td><td>Local queue and quiet-hours guard</td><td>External delivery, durable scheduler and escalation integrations</td></tr>
+<tr><td>Live updates</td><td>Dashboard refresh on page load</td><td>WebSocket/SSE live push</td></tr>
+<tr><td>Reliability</td><td>Database constraints and duplicate-safe sample seeding</td><td>Full webhook idempotency, correlation tracing and production recovery</td></tr>
+<tr><td>Tests</td><td>Automated unit and route smoke tests included</td><td>Full end-to-end acceptance and external channel integration tests</td></tr>
+</tbody></table></div></div>
+{% endblock %}

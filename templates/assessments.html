@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block heading %}Assessment scheduler{% endblock %}{% block content %}
+<p class="muted">Create a timed assessment, add multiple-choice questions, then publish it to the selected class.</p>
+<div class="panel mb-4"><h3>Create assessment</h3><form method="post" action="/assessments" class="row g-3">
+<div class="col-md-6"><label>Assessment title</label><input class="form-control" name="title" required></div><div class="col-md-6"><label>Subject</label><input class="form-control" name="subject" required></div>
+<div class="col-md-4"><label>Class</label><select class="form-select" name="class_id">{% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label>Start date & time</label><input class="form-control" type="datetime-local" name="starts_at" required></div><div class="col-md-4"><label>End date & time</label><input class="form-control" type="datetime-local" name="ends_at" required></div>
+<div class="col-md-4"><label>Duration (minutes)</label><input class="form-control" type="number" min="1" name="duration_minutes" value="30" required></div><div class="col-md-8"><label>Instructions</label><input class="form-control" name="instructions"></div>
+<div class="col-12"><button class="btn btn-primary">Create assessment</button></div></form></div>
+<div class="panel"><h3>Assessment register</h3><div class="table-responsive"><table class="table"><thead><tr><th>Title</th><th>Class</th><th>Schedule</th><th>Questions</th><th>Status</th><th></th></tr></thead><tbody>{% for a in rows %}<tr><td>{{ a.title }}</td><td>{{ a.class_name }}</td><td>{{ a.starts_at|replace('T',' ') }}</td><td>{{ a.question_count }}</td><td>{{ a.status }}</td><td><a href="/assessments/{{ a.id }}">Manage</a></td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}
